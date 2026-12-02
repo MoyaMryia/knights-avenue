@@ -90,6 +90,15 @@ tools/ci-local.sh --staged        # 提交前检查，pre-commit hook 调用
 云端 CI 只跑 `verify.sh`、`repo`、`docs`、`hdl` 四项。综合与时序收敛只在本机跑，
 因此云端不提供比特流产物。
 
+## 文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | 仓库约定：语言、检查命令、报告口径 |
+| [docs/plan.md](docs/plan.md) | 阶段、通过条件与切换条件 |
+| [docs/engineering.md](docs/engineering.md) | 复用、确定性、证据与可复现规则 |
+| [docs/zh-CN.md](docs/zh-CN.md) | Harness 限制的中文声明 |
+
 ## 待定
 
 以下由人确定后写入本节或对应文档：
