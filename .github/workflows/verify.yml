@@ -1,0 +1,19 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run verify.sh
+        run: ./verify.sh
+      - name: Install into a scratch repository
+        run: |
+          mkdir -p /tmp/scratch && cd /tmp/scratch && git init -q
+          "$GITHUB_WORKSPACE/install.sh" /tmp/scratch
+          "$GITHUB_WORKSPACE/verify.sh" /tmp/scratch
+          test ! -e /tmp/scratch/other-file
