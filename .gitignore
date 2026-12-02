@@ -1,1 +1,32 @@
-# nothing to ignore; this repo is configuration only
+# 构建与本地产物
+/build/
+/dist/
+obj_dir/
+sim/
+*.bit
+*.bin
+*.dcp
+*.ltx
+*.rpt
+*.log
+*.jou
+*.str
+.Xil/
+*.vcd
+*.fst
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# 本地草稿
+local/

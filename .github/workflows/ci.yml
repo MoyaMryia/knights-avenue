@@ -1,0 +1,29 @@
+name: ci
+
+# 云端只跑不需要 Vivado 的阶段。综合与时序收敛在本机跑，见 AGENTS.md。
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Harness block
+        run: ./verify.sh
+
+      - name: Repository hygiene
+        run: ./tools/ci-local.sh repo
+
+      - name: Markdown
+        run: ./tools/ci-local.sh docs
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: RTL lint
+        run: ./tools/ci-local.sh hdl
