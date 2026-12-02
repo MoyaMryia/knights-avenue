@@ -2,10 +2,6 @@
 
 一台动态可重构加速器（CGRA）的设计与实现，面向输入依赖执行的负载，目标器件 AMD XC7Z020（Zynq-7020）。
 
-本仓不与**伏羲**（`../Fuxi`）共享周期数字。伏羲在一块 ANLOGIC EG4S20 上实现的是波前代价模型：
-路由零个配置位，PE 没有寄存器堆，综合后 `pe_array` 只剩 1409 个时序元件。那不是可重构阵列。
-本仓重做，不从伏羲迁移阵列。
-
 **Knights Avenue** designs a dynamically reconfigurable accelerator (CGRA) for input-dependent
 workloads on an AMD XC7Z020 (Zynq-7020). It does not share cycle counts with Fuxi.
 
