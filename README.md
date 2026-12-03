@@ -5,6 +5,11 @@
 **Nanloong** designs a dynamically reconfigurable accelerator (CGRA) for input-dependent
 workloads on an AMD XC7Z020 (Zynq-7020).
 
+## 代次
+
+本仓实现第一代架构，代号 MochouLake，开发在 `MochouLake` 分支。第一代只有一台 8 × 8 阵列，
+目的是把 G1 至 G4 四条判据跑通。第二代的规模、器件与数据流另定，不在本代预留接口。
+
 ## 目标
 
 设计一台动态可重构加速器。物理阵列固定，数据流由配置字在运行时决定；输入变了就换配置，不重新综合。
