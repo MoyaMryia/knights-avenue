@@ -1,9 +1,9 @@
-# Knights Avenue
+# Nanloong
 
 一台动态可重构加速器（CGRA）的设计与实现，面向输入依赖执行的负载，目标器件 AMD XC7Z020（Zynq-7020）。
 
-**Knights Avenue** designs a dynamically reconfigurable accelerator (CGRA) for input-dependent
-workloads on an AMD XC7Z020 (Zynq-7020). It does not share cycle counts with Fuxi.
+**Nanloong** designs a dynamically reconfigurable accelerator (CGRA) for input-dependent
+workloads on an AMD XC7Z020 (Zynq-7020).
 
 ## 目标
 
@@ -24,13 +24,13 @@ workloads on an AMD XC7Z020 (Zynq-7020). It does not share cycle counts with Fux
 | G3 | 排序反转 | 至少一对候选映射在若干输入结构上排序翻转，且“解析模型加冲突项”仍选错 |
 | G4 | 尾部可测 | 片上到达发生器不经过 CPU 用户态调度，给出排队延迟 p50 与 p99 |
 
-G2 是分水岭。伏羲做不到这一条：它的周期只由 `(n, k)` 两个标量与形状参数决定。
+G2 是分水岭。周期必须随输入结构变化，而不只由 `(n, k)` 两个标量与形状参数决定。
 
 ## 机器形态（设计规格）
 
 | 部件 | 目标 | 理由 |
 | --- | --- | --- |
-| PE | 8 bit A/B，32 bit 累加，算子 {MAC, ADD, SUB, XOR, SEL, BYPASS} | 沿用伏羲已验证的无符号 +128 偏移，交叉项在主机精确扣除 |
+| PE | 8 bit A/B，32 bit 累加，算子 {MAC, ADD, SUB, XOR, SEL, BYPASS} | 采用无符号 +128 偏移，交叉项在主机精确扣除 |
 | 路由 | 每 PE 两个操作数口，各从 {N, S, E, W, RF, const} 选择 | 没有路由表就没有映射 |
 | RF | 每 PE 8 × 8 bit | 没有本地寄存器堆就装不下数据流图，启动间隔也压不下去 |
 | 配置 | 4 上下文，乒乓装载 | 换映射的代价必须小于一层波前 |
@@ -103,7 +103,6 @@ tools/ci-local.sh --staged        # 提交前检查，pre-commit hook 调用
 - Vivado 版本与 license。
 - 映射器：吃 Morpher 的 arch json，还是自写。
 - 阵列规模与主频的实际收敛点，M1 后回填。
-- 从伏羲搬哪些件：`uart_*`、`slip_rx`、`launch_pump`、`gemm_eng` 可移植，阵列不搬。
 
 ## Harness 限制
 

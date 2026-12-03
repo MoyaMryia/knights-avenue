@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 MAX_TRACKED_BYTES=$((5 * 1024 * 1024))
-TOP=${TOP:-knights_top}
+TOP=${TOP:-nanloong_top}
 PART_FILE=flow/part.txt
 
 stage_repo() {
