@@ -1,5 +1,7 @@
 决策（2026-12-05）：先写编译器，再诊断今天芯片的瓶颈，最后才决定要不要造芯片。详见 [docs/decision-compiler-first.md](docs/decision-compiler-first.md)。
 
+> 编译器实现指向 [`MoyaMryia/Jizhu`](https://github.com/MoyaMryia/Jizhu)，origin 为 `git@github.com:MoyaMryia/Jizhu.git`。本仓库中的编译器相关工作以该仓库为准。
+
 # Nanloong
 
 **Nanloong** builds a compiler first. The compiler maps a kernel onto a machine model and
